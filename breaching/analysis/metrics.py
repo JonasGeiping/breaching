@@ -158,7 +158,7 @@ def _registered_psnr_compute_kornia(img_batch, ref_batch, factor=1.0):
         homography = registrator.register(img, ref)
         warped_img = registrator.warp_src_into_dst(img)
         # Compute new PSNR:
-        mse = ((warped_img.detach() - ref_batch) ** 2).mean()
+        mse = ((warped_img.detach() - ref) ** 2).mean()
         registered_psnrs += [10 * torch.log10(factor ** 2 / mse)]
 
     # Return best of default and warped PSNR:
